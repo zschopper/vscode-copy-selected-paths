@@ -1,0 +1,123 @@
+{
+  "name": "copy-selected-paths",
+  "displayName": "Copy Selected Paths",
+  "description": "Copy the names or paths of selected Explorer or Git panel items to the clipboard with a chosen separator.",
+  "version": "0.1.0",
+  "publisher": "zschopper",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zschopper/vscode-copy-selected-paths.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "submenus": [
+      {
+        "id": "copySelectedPaths.submenu",
+        "label": "Copy Selected Paths"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "copySelectedPaths.submenu",
+          "group": "navigation@10"
+        }
+      ],
+      "scm/resourceGroup/context": [
+        {
+          "submenu": "copySelectedPaths.submenu",
+          "group": "navigation@10"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "submenu": "copySelectedPaths.submenu",
+          "group": "navigation@10"
+        }
+      ],
+      "copySelectedPaths.submenu": [
+        {
+          "command": "copySelectedPaths.copyNames",
+          "group": "1_name"
+        },
+        {
+          "command": "copySelectedPaths.copyRelative",
+          "group": "2_relative"
+        },
+        {
+          "command": "copySelectedPaths.copyAbsolute",
+          "group": "3_absolute"
+        },
+        {
+          "command": "copySelectedPaths.copyWithOptions",
+          "group": "4_custom"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "copySelectedPaths.copyNames"
+        },
+        {
+          "command": "copySelectedPaths.copyRelative"
+        },
+        {
+          "command": "copySelectedPaths.copyAbsolute"
+        },
+        {
+          "command": "copySelectedPaths.copyWithOptions"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Copy Selected Paths",
+      "properties": {
+        "copySelectedPaths.defaultMode": {
+          "type": "string",
+          "default": "relative",
+          "enum": [
+            "name",
+            "relative",
+            "absolute"
+          ],
+          "description": "Default output format."
+        },
+        "copySelectedPaths.defaultSeparator": {
+          "type": "string",
+          "default": "newline",
+          "enum": [
+            "space",
+            "comma",
+            "newline",
+            "custom"
+          ],
+          "description": "Default separator."
+        },
+        "copySelectedPaths.customSeparator": {
+          "type": "string",
+          "default": "",
+          "description": "Custom separator (used when defaultSeparator = custom)."
+        },
+        "copySelectedPaths.usePosixSlashes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Normalize to POSIX slashes (/) even on Windows."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.1.1"
+  }
+}
